@@ -5,6 +5,10 @@ import mainImage from './assets/main.png'
 import cusimage from './assets/cus.png'
 import foodImage from './assets/food.png'
 import logImage from './assets/log.png'
+import nexusImage from './assets/nexusImage.png'
+import expenseImage from './assets/expenseImage.png'
+import expense2Image from './assets/expense2Image.png'
+import log22Image from './assets/log22Image.png'
 import Headset3D from './Headset3D'
 import MyImage from './assets/ajaypicc.jpeg'
 import AjaImage from './assets/aja.jpeg'
@@ -17,6 +21,73 @@ export default function App() {
   const aboutRef = useRef(null)
   const skillsRef = useRef(null)
   const formRef = useRef(null)
+
+  const projects = [
+    {
+      id: 1,
+      title: 'Virtual Assistant',
+      shortDescription: 'A voice-controlled assistant for browser automation and everyday tasks.',
+      image: mainImage,
+      gallery: [mainImage, cusimage],
+      description:
+        'A voice-activated virtual assistant designed to understand natural speech commands and perform real-time actions across the web. It can open and navigate platforms like YouTube, Instagram, and Google, execute user-requested operations, and deliver spoken responses using a conversational interface. Built with a focus on seamless voice interaction, automation, and smooth browser control.',
+      tech: ['React', 'Node.js', 'MongoDB', 'Express'],
+      codeLink: 'https://github.com/PattewarAjay/virtual-assistant.git',
+      liveLink: 'https://virtual-assistant-cn35.onrender.com/'
+    },
+    {
+      id: 2,
+      title: 'Food Ordering App',
+      shortDescription: 'A modern food ordering experience with easy browsing and ordering flow.',
+      image: foodImage,
+      gallery: [foodImage, logImage],
+      description:
+        'A user-friendly food ordering application where admins can add, update, and manage food items, while users can browse the menu and place orders. Built with secure authentication and a clean, responsive interface to deliver a smooth ordering experience.',
+      tech: ['React', 'Tailwind CSS', 'Node.js', 'MongoDB'],
+      codeLink: 'https://github.com/PattewarAjay',
+      liveLink: '#'
+    },
+    {
+      id: 3,
+      title: 'NexusGPT – AI Document Intelligence Platform',
+      shortDescription: 'RAG-based AI assistant for intelligent PDF document question answering.',
+      image: nexusImage,
+      gallery: [nexusImage, log22Image],
+      description:
+        'Built a Retrieval-Augmented Generation (RAG) platform that processes PDF documents, performs semantic retrieval using vector embeddings, and generates accurate contextual responses through the Gemini API.',
+      tech: [
+        'Python',
+        'Streamlit',
+        'Gemini API',
+        'RAG',
+        'LangChain',
+        'FAISS'
+      ],
+      codeLink: 'https://github.com/PattewarAjay/NexusGPT',
+      liveLink: '#'
+    },
+    {
+      id: 4,
+      title: 'AI Expense Analyzer',
+      shortDescription: 'AI-powered expense prediction and financial analysis using machine learning.',
+      image: expenseImage,
+      gallery: [expenseImage, expense2Image],
+      description:
+        'Developed a machine learning-based expense analyzer using Python, Pandas, Scikit-learn, and Streamlit to classify expenses and generate predictive financial insights.',
+      tech: [
+        'Python',
+        'Pandas',
+        'NumPy',
+        'Scikit-learn',
+        'Streamlit',
+        'Joblib'
+      ],
+      codeLink: 'https://github.com/PattewarAjay/Expense_Analyzer',
+      liveLink: 'https://pattewarajay-expense-analyzer-app-chhuyv.streamlit.app/'
+    }
+  ]
+
+  const selectedProjectData = projects.find((project) => project.id === selectedProject)
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -239,141 +310,85 @@ export default function App() {
 
       {/* Projects Section */}
       <section id="projects" className="min-h-screen px-4 md:px-8 lg:px-16 py-10 md:py-16 lg:py-20 ml-0 md:ml-20 lg:ml-40">
-        <h2 className="text-xl md:text-2xl md:text-2xl md:text-3xl lg:text-4xl font-bold mb-12">Projects</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-full md:max-w-5xl">
-          {/* Project 1 */}
-          <div 
-            onClick={() => setSelectedProject(1)}
-            className="bg-gray-900 rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-          >
-            <div className="h-64 bg-gray-800 flex items-center justify-center overflow-hidden">
-              <img src={mainImage} alt="Project 1" className="w-full h-full object-cover" />
-            </div>
-            <div className="p-6">
-              <h3 className="text-xl md:text-2xl font-semibold text-blue-500 mb-2">Virtual Asssistant</h3>
-              <p className="text-gray-400">A voice-controlled Virtual Assistant</p>
-            </div>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+          <div>
+            <h2 className="text-xl md:text-2xl md:text-2xl md:text-3xl lg:text-4xl font-bold">Projects</h2>
+            <p className="text-gray-400 mt-3 max-w-2xl">
+              Here are two projects that highlight my front-end and full-stack development work.
+            </p>
           </div>
+        </div>
 
-          {/* Project 2 */}
-          <div 
-            onClick={() => setSelectedProject(2)}
-            className="bg-gray-900 rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform"
-          >
-            <div className="h-64 bg-gray-800 flex items-center justify-center overflow-hidden">
-              <img src={foodImage} alt="Project 2" className="w-full h-full object-cover" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-full md:max-w-5xl">
+          {projects.map((project) => (
+            <div
+              key={project.id}
+              onClick={() => setSelectedProject(project.id)}
+              className="bg-gray-900 rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-lg shadow-gray-800"
+            >
+              <div className="h-64 bg-gray-800 flex items-center justify-center overflow-hidden">
+                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl md:text-2xl font-semibold text-blue-500 mb-2">{project.title}</h3>
+                <p className="text-gray-400 mb-4">{project.shortDescription}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((tech) => (
+                    <span key={tech} className="px-3 py-1 bg-gray-800 rounded-full text-sm text-gray-300">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="p-6">
-              <h3 className="text-xl md:text-2xl font-semibold text-blue-500 mb-2">Food App</h3>
-              <p className="text-gray-400">A simple and intuitive food ordering app</p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* Project Modal */}
-      {selectedProject && (
-        <div className="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-8" onClick={() => setSelectedProject(null)}>
+      {selectedProjectData && (
+        <div className="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4 md:p-8" onClick={() => setSelectedProject(null)}>
           <div className="bg-gray-900 rounded-lg max-w-full md:max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="p-8">
-              {/* Close Button */}
-              <button 
+              <button
                 onClick={() => setSelectedProject(null)}
                 className="float-right text-gray-400 hover:text-blue-500 text-2xl md:text-3xl"
               >
                 ×
               </button>
-              
-              {selectedProject === 1 ? (
-                <>
-                  <h2 className="text-2xl md:text-3xl font-bold text-blue-500 mb-6">Virtual Assistant</h2>
-                  
-                  {/* Project Images */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="h-48 bg-gray-800 rounded-lg flex items-center justify-center">
-                      <img src={mainImage} alt="Project 1" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="h-48 bg-gray-800 rounded-lg flex items-center justify-center">
-                      <img src={cusimage} alt="Project 1" className="w-full h-full object-cover" />
-                    </div>
+
+              <h2 className="text-2xl md:text-3xl font-bold text-blue-500 mb-6">{selectedProjectData.title}</h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                {selectedProjectData.gallery.map((image, index) => (
+                  <div key={`${selectedProjectData.id}-${index}`} className="h-48 bg-gray-800 rounded-lg flex items-center justify-center overflow-hidden">
+                    <img src={image} alt={`${selectedProjectData.title} preview ${index + 1}`} className="w-full h-full object-cover" />
                   </div>
-                  
-                  {/* Project Description */}
-                  <div className="mb-6">
-                    <h3 className="text-xl font-semibold text-white mb-3">About Project</h3>
-                    <p className="text-gray-300 leading-relaxed">
-                      A voice-activated virtual assistant designed to understand natural speech commands and perform real-time actions across the web. It can open and navigate platforms like YouTube, Instagram, and Google, execute user-requested operations, and deliver spoken responses using a
-                       conversational interface. Built with a focus on seamless voice interaction, automation, and smooth browser control.
-                    </p>
-                  </div>
-                  
-                  {/* Technologies */}
-                  <div className="mb-6">
-                    <h3 className="text-xl font-semibold text-white mb-3">Technologies Used</h3>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">React</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">Node.js</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">MongoDB</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">Express</span>
-                    </div>
-                  </div>
-                  
-                  {/* Buttons */}
-                  <div className="flex gap-4">
-                    <a href="https://github.com/PattewarAjay/virtual-assistant.git" className="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 hover:text-white transition">
-                      View Code
-                    </a>
-                    <a href="https://virtual-assistant-cn35.onrender.com/" className="px-6 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 transition">
-                      Live Demo
-                    </a>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-2xl md:text-3xl font-bold text-blue-500 mb-6">Food App</h2>
-                  
-                  {/* Project Images */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="h-48 bg-gray-800 rounded-lg flex items-center justify-center overflow-hidden">
-                      <img src={foodImage} alt="Project 2" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="h-48 bg-gray-800 rounded-lg flex items-center justify-center overflow-hidden">
-                      <img src={logImage} alt="Project 2" className="w-full h-full object-cover" />
-                    </div>
-                  </div>
-                  
-                  {/* Project Description */}
-                  <div className="mb-6">
-                    <h3 className="text-xl font-semibold text-white mb-3">About Project</h3>
-                    <p className="text-gray-300 leading-relaxed">
-                      A user-friendly food ordering application where admins can add, update, and manage food items, and users can browse the menu and place orders. Built 
-                      with secure authentication and a clean, responsive interface to deliver a smooth ordering experience.
-                    </p>
-                  </div>
-                  
-                  {/* Technologies */}
-                  <div className="mb-6">
-                    <h3 className="text-xl font-semibold text-white mb-3">Technologies Used</h3>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">React</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">Tailwind CSS</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">Node.js</span>
-                      <span className="px-3 py-1 bg-gray-800 rounded-full text-sm">MongoDB</span>
-                    </div>
-                  </div>
-                  
-                  {/* Buttons */}
-                  <div className="flex gap-4">
-                    <a href="#" className="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 hover:text-white transition">
-                      View Code
-                    </a>
-                    <a href="#" className="px-6 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 transition">
-                      Live Demo
-                    </a>
-                  </div>
-                </>
-              )}
+                ))}
+              </div>
+
+              <div className="mb-6">
+                <h3 className="text-xl font-semibold text-white mb-3">About Project</h3>
+                <p className="text-gray-300 leading-relaxed">{selectedProjectData.description}</p>
+              </div>
+
+              <div className="mb-6">
+                <h3 className="text-xl font-semibold text-white mb-3">Technologies Used</h3>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProjectData.tech.map((tech) => (
+                    <span key={tech} className="px-3 py-1 bg-gray-800 rounded-full text-sm">{tech}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-4">
+                <a href={selectedProjectData.codeLink} className="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 hover:text-white transition">
+                  View Code
+                </a>
+                <a href={selectedProjectData.liveLink} className="px-6 py-3 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-800 transition">
+                  Live Demo
+                </a>
+              </div>
             </div>
           </div>
         </div>
